@@ -31,5 +31,6 @@ If the project has no such decorator pattern → match existing observability co
 
 ## 4. Comment hygiene
 
-- **Don't add narrating comments**: if you're about to write `// does X`, name the method `doX` instead. Comments are for non-obvious *why*, not restating *what*.
+- **Don't add narrating comments**: if you're about to write `// does X`, name the method `doX` instead. Comments are for non-obvious *why* that no test can prove, not restating *what*.
+- **Prove the why with a test, not a comment.** If breaking the line would change behavior, write a test that fails when it breaks and put the reason in its name (`saves undo steps only while there is no selection markup, because Froala skips them otherwise`). Break the line once to see that test fail, then drop the comment. Keep a comment only for a why no test can show: an external constraint, a deliberate trade-off, a workaround with a link.
 - **No design-doc refs in code**: never cite task numbers, plan sections, spec paragraphs, or checklist items (`// Task-15`, `// §3a`, `// see plan`). Code is not a scratchpad.
